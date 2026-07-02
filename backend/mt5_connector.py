@@ -104,11 +104,8 @@ class MT5Connector:
         return {"success": True, "mode": "bridge", "account": self._account_info}
 
     def _live_connect(self, account: int, password: str, server: str) -> Dict:
-        if not mt5.initialize():
+        if not mt5.initialize(login=account, password=password, server=server):
             return {"success": False, "error": f"MT5 เริ่มต้นล้มเหลว: {mt5.last_error()[1]}", "mode": "live"}
-        if not mt5.login(account, password=password, server=server):
-            mt5.shutdown()
-            return {"success": False, "error": f"เข้าสู่ระบบล้มเหลว: {mt5.last_error()[1]}", "mode": "live"}
         info = mt5.account_info()
         if info is None:
             mt5.shutdown()
